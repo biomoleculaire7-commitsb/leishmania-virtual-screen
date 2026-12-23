@@ -1,0 +1,9 @@
+role,compound,coconut_id,score,rank,cas,supplier
+predicted active,Prodigiosin,CNP0141256,0.719,top 0.01%,82-89-3,MCE HY-100711
+predicted active,Licochalcone E,CNP0295919,0.567,top 0.04%,864232-34-8,MCE HY-N4182
+novel candidate,Jaspamycin,CNP0434044,0.497,top 0.1%,22242-96-2,MCE HY-111759
+specificity control,Xanthosine,CNP0268648,0.486,top 0.1%,146-80-5,Biosynth NX02884
+novel candidate,2'-O-Methylinosine,CNP0568886,0.485,top 0.1%,3881-21-8,MCE HY-W013289
+predicted inactive,Caffeine,CNP0228556,0.118,bottom 7.5%,58-08-2,commodity
+predicted inactive,Vanillin,CNP0270199,0.099,bottom 3.3%,121-33-5,commodity
+assay reference,Amphotericin B,,,,1397-89-3,commodity
