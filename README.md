@@ -6,9 +6,11 @@ the COCONUT database.
 
 ## Result in one paragraph
 
-The ranking recovers purine nucleoside analogues, prodiginines and chalcones at
-the top without being given any pathway or target information. All three are
-documented antileishmanial classes. *Leishmania* cannot synthesise purines de
+The ranking recovers purine nucleoside analogues, prodiginines, chalcones and
+long-chain amphiphiles at the top without being given any pathway or target
+information. All four are documented antileishmanial classes, and the last is
+the chemotype of miltefosine, the only approved oral drug for visceral
+leishmaniasis. *Leishmania* cannot synthesise purines de
 novo and must salvage them from the host, which is the long-standing basis for
 the activity of nucleoside analogues such as formycin B and tubercidin. The
 model was trained on structures and whole-parasite potency only.
@@ -39,6 +41,30 @@ Performance is reported under a scaffold split, where test scaffolds are absent
 from training. The small gap to the random split indicates the model is not
 relying on memorised scaffolds. In the out-of-fold ranking, 91.8% of the top 5%
 are true actives against a 17.8% base rate.
+
+## Chain length: tested, not assumed
+
+Fatty alcohols are the largest single class at the top of the COCONUT ranking,
+59 of the top 200. That is the classic failure mode of a fingerprint model, so
+the assumption was that it had learned chain length and nonspecific membrane
+activity. The training data does not support that assumption
+(`src/06_chain_length.py`, `results/chain_length_analysis.csv`).
+
+| Group | Molecules | Median pChEMBL | Active at >= 6 |
+|---|---|---|---|
+| Aliphatic chain >= 10 carbons | 81 | 5.88 | 44.4% |
+| Everything else | 2,861 | 5.20 | 17.1% |
+
+Long-chain molecules are enriched 2.6-fold for measured activity, and the 36
+actives span 21 distinct Murcko scaffolds, so this is not one chemical series.
+The block also contains 23 alkylphosphocholine-like molecules, the class
+miltefosine belongs to, reaching pChEMBL 6.60.
+
+The caveat is selectivity. These records measure activity against the parasite
+and nothing else, long-chain amphiphiles are membrane-active, and miltefosine's
+own selectivity index is modest. The model predicts activity and says nothing
+about the host cell. Long-chain hits were kept out of the proposed plate for
+that reason and not because the signal is spurious.
 
 ## Novelty of the proposed plate
 
@@ -86,6 +112,7 @@ The proposed validation set is in `results/candidate_plate.csv`.
     src/03_train_model.py       featurise, cross-validate, fit the final model
     src/04_screen_coconut.py    score a COCONUT release and rank it
     src/05_plate_novelty.py     similarity of the proposed plate to training
+    src/06_chain_length.py      whether long aliphatic chains are real signal
     data/                       the cleaned training set
     results/                    figures, rankings, proposed validation plate,
                                 similarity of each proposed compound to training
@@ -102,6 +129,7 @@ https://coconut.naturalproducts.net/download and pass the CSV path to
     python src/03_train_model.py
     python src/04_screen_coconut.py path/to/coconut_csv_lite.csv
     python src/05_plate_novelty.py path/to/coconut_csv_lite.csv
+    python src/06_chain_length.py
 
 ## Licence
 
