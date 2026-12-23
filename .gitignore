@@ -1,4 +1,5 @@
 .cache/
 __pycache__/
 *.pkl
-coconut_*.csv
+coconut_csv_lite*.csv
+coconut_scores.csv
