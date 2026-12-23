@@ -1,0 +1,8 @@
+role,compound,coconut_id,max_tanimoto_to_train,nearest_train_id,nearest_train_pchembl
+predicted active,Prodigiosin,CNP0141256,0.565,CHEMBL5532202,6.93
+predicted active,Licochalcone E,CNP0295919,0.589,CHEMBL139702,6.12
+novel candidate,Jaspamycin,CNP0434044,0.397,CHEMBL1232777,6.4
+specificity control,Xanthosine,CNP0268648,0.397,CHEMBL3589195,5.83
+novel candidate,2'-O-Methylinosine,CNP0568886,0.397,CHEMBL1232777,6.4
+predicted inactive,Caffeine,CNP0228556,0.254,CHEMBL3431057,5.35
+predicted inactive,Vanillin,CNP0270199,0.38,CHEMBL463526,5.19

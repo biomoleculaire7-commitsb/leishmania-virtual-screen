@@ -3,3 +3,4 @@ __pycache__/
 *.pkl
 coconut_csv_lite*.csv
 coconut_scores.csv
+coconut_top20000_annotated.csv
