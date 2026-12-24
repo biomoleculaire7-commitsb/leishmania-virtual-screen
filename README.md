@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36798175/README.md)
+[Uploading README.md…]()
 # Antileishmanial virtual screen of COCONUT
 
 A phenotypic machine-learning model trained on curated ChEMBL data for
@@ -36,6 +36,13 @@ this curation miltefosine spans pChEMBL 4.97-5.94, across five records in
 *L. braziliensis*, *L. major*, *L. mexicana* and *L. tropica*; like amphotericin
 B, it has no record in the *L. donovani* amastigote block itself.
 
+![Curated Leishmania activity data](results/leishmania_data_audit.png)
+
+**Figure 1.** What survives curation. (a) Usable dose-response measurements by
+species and life stage; only *L. donovani* amastigotes reach training scale.
+(b) Potency distribution of that block, with the 1 uM activity threshold.
+
+
 ## Model
 
 2048-bit Morgan fingerprints (radius 2) plus nine physicochemical descriptors;
@@ -70,6 +77,13 @@ Within every one of the five scaffold folds the top 1% is entirely active, so
 EF 1% equals that fold's ceiling exactly; in the pooled ranking the top 1% is
 96.6% active.
 
+![Model performance](results/leishmania_model_performance.png)
+
+**Figure 2.** Cross-validated performance, drawn from the held-out predictions.
+(a) ROC curves pooled over folds. (b) Share of actives among the top-ranked
+fraction, against the 17.8% base rate.
+
+
 ## Chain length: tested, not assumed
 
 *Fatty alcohols* is the largest single NPClassifier label at the top of the
@@ -103,6 +117,13 @@ diyne, the falcarinol-type signature, as do all 19 labelled *Wax monoesters*.
 | Top 200 | 200 | 80 (40.0%) |
 | Top 2,000 | 2,000 | 479 (23.9%) |
 | Top 20,000 | 20,000 | 590 (2.9%) |
+
+![COCONUT virtual screen](results/coconut_virtual_screen.png)
+
+**Figure 3.** Screening 738,823 structures. (a) Score distribution, with the
+0.5 cut. (b) Score against similarity to the nearest training molecule; open
+circles are compounds already measured and present in the training set.
+
 
 Polyacetylenes are therefore the largest group at the very top of the ranking,
 ahead of the prodiginines, and they are concentrated there rather than spread
