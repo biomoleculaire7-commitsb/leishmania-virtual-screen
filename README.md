@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36797741/README.md)
+[README (1).md](https://github.com/user-attachments/files/36797859/README.1.md)
 # Antileishmanial virtual screen of COCONUT
 
 A phenotypic machine-learning model trained on curated ChEMBL data for
@@ -46,9 +46,11 @@ random forest with balanced class weights.
 | Random split (5-fold) | 0.894 +/- 0.014 | 0.735 +/- 0.048 | 5.61 | 5.27 |
 | Random split, logistic regression | 0.870 +/- 0.019 | 0.699 +/- 0.056 | 5.43 | 5.27 |
 
-Every figure comes from `results/model_performance.csv`, written by
-`src/03_train_model.py`. The interval is the 95% t interval over the five folds,
-so it describes fold-to-fold spread, not the uncertainty of the metric itself.
+Every number in this table comes from `results/model_performance.csv`, written
+by `src/03_train_model.py`. The interval is the 95% t interval over the five
+folds, so it describes fold-to-fold spread, not the uncertainty of the metric
+itself. The figures are redrawn from `results/oof_predictions.csv` by
+`src/07_figures.py`, which labels each panel from the value it computes.
 
 There are two ways to summarise a five-fold run, and they differ slightly. The
 table above averages the metric over the five folds. Pooling all held-out
@@ -68,10 +70,12 @@ EF 1% equals that fold's ceiling exactly; in the pooled ranking the top 1% is
 
 ## Chain length: tested, not assumed
 
-Fatty alcohols are the largest single class at the top of the COCONUT ranking,
-59 of the top 200. That is the classic failure mode of a fingerprint model, so
-the assumption was that it had learned chain length and nonspecific membrane
-activity. The training data does not support that assumption
+*Fatty alcohols* is the largest single NPClassifier label at the top of the
+COCONUT ranking, 59 of the top 200. That is the classic failure mode of a
+fingerprint model, so the assumption was that it had learned chain length and
+nonspecific membrane activity. (The label turns out to be wrong: see the next
+section. Taken as structures rather than labels, polyacetylenes are the largest
+group, 80 of the top 200.) The training data does not support that assumption
 (`src/06_chain_length.py`, `results/chain_length_analysis.csv`).
 
 | Group | Molecules | Median pChEMBL | Active at >= 6 |
@@ -135,8 +139,10 @@ against the 2,942 *L. donovani* amastigote training molecules
 
 The nucleoside class is well represented in the training data and mostly weak:
 159 measured nucleosides against *Leishmania*, median pChEMBL 5.04, maximum
-7.22, with only five reaching the 6.70-7.27 range that amphotericin B occupies
-in the same records. A high rank for a natural-product nucleoside is therefore
+7.22, with only five at 6.70 or above (6.89-7.22). For scale, amphotericin B
+spans 6.70-7.27 in this curation, over seven records in *L. braziliensis*,
+*L. chagasi*, *L. mexicana*, *L. panamensis* and *L. tropica*; it has no record
+at all in the *L. donovani* amastigote block the model is trained on. A high rank for a natural-product nucleoside is therefore
 not an echo of potent nucleoside examples in training.
 
 ## What this is not
