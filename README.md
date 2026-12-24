@@ -1,3 +1,4 @@
+[README.md](https://github.com/user-attachments/files/36797741/README.md)
 # Antileishmanial virtual screen of COCONUT
 
 A phenotypic machine-learning model trained on curated ChEMBL data for
@@ -6,14 +7,20 @@ the COCONUT database.
 
 ## Result in one paragraph
 
-The ranking recovers purine nucleoside analogues, prodiginines, chalcones and
-long-chain amphiphiles at the top without being given any pathway or target
-information. All four are documented antileishmanial classes, and the last is
-the chemotype of miltefosine, the only approved oral drug for visceral
-leishmaniasis. *Leishmania* cannot synthesise purines de
-novo and must salvage them from the host, which is the long-standing basis for
-the activity of nucleoside analogues such as formycin B and tubercidin. The
-model was trained on structures and whole-parasite potency only.
+The ranking recovers prodiginines, chalcones, polyacetylenes and
+alkylphosphocholines at the top without being given any pathway or target
+information. All are documented antileishmanial classes, and the last is the
+chemotype of miltefosine, the only approved oral drug for visceral
+leishmaniasis; perifosine, another member of it, ranks fourth of 738,823.
+
+Purine nucleoside analogues sit just below that slice: one in the top 200, 222
+in the top 2,000. Formycin B, the compound whose antileishmanial activity
+established the purine-salvage rationale, ranks 360. *Leishmania* cannot
+synthesise purines de novo and must salvage them from the host, which is the
+long-standing basis for the activity of analogues such as formycin B and
+tubercidin.
+
+The model was trained on structures and whole-parasite potency only.
 
 ## Data
 
@@ -32,15 +39,32 @@ Active is defined as pChEMBL >= 6, which is stronger than miltefosine
 2048-bit Morgan fingerprints (radius 2) plus nine physicochemical descriptors;
 random forest with balanced class weights.
 
-| Evaluation | ROC-AUC | PR-AUC |
-|---|---|---|
-| Scaffold split (Bemis-Murcko, 5-fold) | 0.849 | 0.667 |
-| Random split (5-fold) | 0.895 | 0.733 |
+| Evaluation | ROC-AUC | PR-AUC | EF 1% | EF 5% |
+|---|---|---|---|---|
+| Scaffold split (Bemis-Murcko, 5-fold) | 0.853 +/- 0.032 | 0.676 +/- 0.047 | 5.68 | 5.18 |
+| Scaffold split, logistic regression | 0.805 +/- 0.018 | 0.617 +/- 0.033 | 5.26 | 5.09 |
+| Random split (5-fold) | 0.894 +/- 0.014 | 0.735 +/- 0.048 | 5.61 | 5.27 |
+| Random split, logistic regression | 0.870 +/- 0.019 | 0.699 +/- 0.056 | 5.43 | 5.27 |
+
+Every figure comes from `results/model_performance.csv`, written by
+`src/03_train_model.py`. The interval is the 95% t interval over the five folds,
+so it describes fold-to-fold spread, not the uncertainty of the metric itself.
+
+There are two ways to summarise a five-fold run, and they differ slightly. The
+table above averages the metric over the five folds. Pooling all held-out
+predictions into one ranking instead gives ROC-AUC 0.849 and PR-AUC 0.667 for
+the scaffold split, and 0.895 and 0.733 for the random split
+(`results/oof_predictions.csv`, drawn in the figure). Both are reported here
+because the figure shows the pooled curve while the table reports fold means;
+neither is a correction of the other.
 
 Performance is reported under a scaffold split, where test scaffolds are absent
 from training. The small gap to the random split indicates the model is not
-relying on memorised scaffolds. In the out-of-fold ranking, 91.8% of the top 5%
-are true actives against a 17.8% base rate.
+relying on memorised scaffolds. Enrichment is averaged over folds, each fold
+divided by its own active fraction, so its ceiling is about 5.6 (1 / 0.178).
+Within every one of the five scaffold folds the top 1% is entirely active, so
+EF 1% equals that fold's ceiling exactly; in the pooled ranking the top 1% is
+96.6% active.
 
 ## Chain length: tested, not assumed
 
@@ -59,6 +83,33 @@ Long-chain molecules are enriched 2.6-fold for measured activity, and the 36
 actives span 21 distinct Murcko scaffolds, so this is not one chemical series.
 The block also contains 23 alkylphosphocholine-like molecules, the class
 miltefosine belongs to, reaching pChEMBL 6.60.
+
+## The 'fatty alcohols' are polyacetylenes
+
+NPClassifier has no polyacetylene class: the word appears nowhere in the
+annotations of the top 20,000. A structural test finds them
+(`src/08_polyacetylenes.py`, `results/polyacetylene_analysis.csv`). Every one of
+the 59 molecules labelled *Fatty alcohols* in the top 200 carries a conjugated
+diyne, the falcarinol-type signature, as do all 19 labelled *Wax monoesters*.
+
+| Slice of the ranking | Molecules | With a conjugated diyne |
+|---|---|---|
+| Top 200 | 200 | 80 (40.0%) |
+| Top 2,000 | 2,000 | 479 (23.9%) |
+| Top 20,000 | 20,000 | 590 (2.9%) |
+
+Polyacetylenes are therefore the largest group at the very top of the ranking,
+ahead of the prodiginines, and they are concentrated there rather than spread
+through it. Polyacetylenes were reported active against *Leishmania* in an
+MMV Pathogen Box screen, so this is recovery of a documented class and not a
+new claim.
+
+The training data explains the rank. Only 11 of the 2,942 training molecules
+carry a conjugated diyne, but their median pChEMBL is 7.30 and 81.8% are
+active, against 17.6% for the rest. All 11 fall inside the long-chain group
+(17-18 carbons). Removing them, the long-chain enrichment falls from 2.61-fold
+to 2.26-fold, so the chain-length signal does not depend on them, but they are
+its most potent part.
 
 The caveat is selectivity. These records measure activity against the parasite
 and nothing else, long-chain amphiphiles are membrane-active, and miltefosine's
@@ -113,6 +164,8 @@ The proposed validation set is in `results/candidate_plate.csv`.
     src/04_screen_coconut.py    score a COCONUT release and rank it
     src/05_plate_novelty.py     similarity of the proposed plate to training
     src/06_chain_length.py      whether long aliphatic chains are real signal
+    src/07_figures.py           redraw every figure from the files above
+    src/08_polyacetylenes.py    structural test for polyacetylenes
     data/                       the cleaned training set
     results/                    figures, rankings, proposed validation plate,
                                 similarity of each proposed compound to training
@@ -130,6 +183,8 @@ https://coconut.naturalproducts.net/download and pass the CSV path to
     python src/04_screen_coconut.py path/to/coconut_csv_lite.csv
     python src/05_plate_novelty.py path/to/coconut_csv_lite.csv
     python src/06_chain_length.py
+    python src/08_polyacetylenes.py
+    python src/07_figures.py
 
 ## Licence
 
