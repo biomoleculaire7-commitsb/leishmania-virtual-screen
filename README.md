@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36797859/README.1.md)
+[README.md](https://github.com/user-attachments/files/36798175/README.md)
 # Antileishmanial virtual screen of COCONUT
 
 A phenotypic machine-learning model trained on curated ChEMBL data for
@@ -31,8 +31,10 @@ The model was trained on structures and whole-parasite potency only.
 | Training block (*L. donovani* amastigote) | 2,942 molecules, 524 active |
 | COCONUT molecules scored | 738,823 |
 
-Active is defined as pChEMBL >= 6, which is stronger than miltefosine
-(pChEMBL 4.97-5.94 in the same records).
+Active is defined as pChEMBL >= 6, which is stronger than miltefosine. Over
+this curation miltefosine spans pChEMBL 4.97-5.94, across five records in
+*L. braziliensis*, *L. major*, *L. mexicana* and *L. tropica*; like amphotericin
+B, it has no record in the *L. donovani* amastigote block itself.
 
 ## Model
 
@@ -104,9 +106,20 @@ diyne, the falcarinol-type signature, as do all 19 labelled *Wax monoesters*.
 
 Polyacetylenes are therefore the largest group at the very top of the ranking,
 ahead of the prodiginines, and they are concentrated there rather than spread
-through it. Polyacetylenes were reported active against *Leishmania* in an
-MMV Pathogen Box screen, so this is recovery of a documented class and not a
-new claim.
+through it. This is recovery of a documented class, not a new claim. Two
+polyacetylenes isolated from the Algerian plant *Pituranthos battandieri*,
+(-)-panaxydiol and (-)-falcarindiol, reach IC50 5.76 and 5.68 uM against
+*L. amazonensis*, close to miltefosine's 6.48 uM in the same assay, with low
+toxicity on J774 macrophages ([Mennai 2021](https://doi.org/10.1016/j.parint.2021.102300)).
+Capillin, a polyacetylene from *Argyranthemum frutescens*, was identified by
+bioassay-guided fractionation against *T. cruzi*, *L. amazonensis* and
+*L. donovani*; it exceeds miltefosine against *L. amazonensis*, acts on the
+amastigote stage and shows a good selectivity index on a mammalian cell line
+([Al-Dalaeen 2026](https://doi.org/10.3390/pathogens15101047)).
+
+That second point matters for the selectivity gap this repository keeps
+flagging: it is the one class at the top of the ranking for which a published
+selectivity index exists.
 
 The training data explains the rank. Only 11 of the 2,942 training molecules
 carry a conjugated diyne, but their median pChEMBL is 7.30 and 81.8% are
