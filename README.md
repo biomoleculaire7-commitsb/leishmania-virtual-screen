@@ -1,4 +1,4 @@
-[README (1).md](https://github.com/user-attachments/files/36797859/README.1.md)
+[README.md](https://github.com/user-attachments/files/36797859/README.1.md)
 # Antileishmanial virtual screen of COCONUT
 
 A phenotypic machine-learning model trained on curated ChEMBL data for
