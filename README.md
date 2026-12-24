@@ -1,4 +1,4 @@
-[Uploading README.md…]()
+[README.md](https://github.com/user-attachments/files/36799130/README.md)
 # Antileishmanial virtual screen of COCONUT
 
 A phenotypic machine-learning model trained on curated ChEMBL data for
@@ -30,6 +30,10 @@ The model was trained on structures and whole-parasite potency only.
 | Cleaned dose-response measurements | 9,426 on 7,375 molecules |
 | Training block (*L. donovani* amastigote) | 2,942 molecules, 524 active |
 | COCONUT molecules scored | 738,823 |
+
+Of the 2,942 training molecules, 2,467 (83.9%) rest on a single measurement,
+so no internal consistency check was possible for them; the curation could only
+discard disagreeing replicates where replicates existed.
 
 Active is defined as pChEMBL >= 6, which is stronger than miltefosine. Over
 this curation miltefosine spans pChEMBL 4.97-5.94, across five records in
@@ -99,8 +103,11 @@ group, 80 of the top 200.) The training data does not support that assumption
 | Aliphatic chain >= 10 carbons | 81 | 5.88 | 44.4% |
 | Everything else | 2,861 | 5.20 | 17.1% |
 
-Long-chain molecules are enriched 2.6-fold for measured activity, and the 36
-actives span 21 distinct Murcko scaffolds, so this is not one chemical series.
+Long-chain molecules are enriched 2.6-fold for measured activity. Their 36
+actives carry 21 distinct Murcko values, but 7 of those molecules have no ring
+at all and so no scaffold, leaving 20 scaffolds over 29 ring-bearing actives.
+Murcko scaffolds say nothing about acyclic chemotypes, which is what most of
+these are.
 The block also contains 23 alkylphosphocholine-like molecules, the class
 miltefosine belongs to, reaching pChEMBL 6.60.
 
@@ -132,19 +139,28 @@ polyacetylenes isolated from the Algerian plant *Pituranthos battandieri*,
 (-)-panaxydiol and (-)-falcarindiol, reach IC50 5.76 and 5.68 uM against
 *L. amazonensis*, close to miltefosine's 6.48 uM in the same assay, with low
 toxicity on J774 macrophages ([Mennai 2021](https://doi.org/10.1016/j.parint.2021.102300)).
-Capillin, a polyacetylene from *Argyranthemum frutescens*, was identified by
-bioassay-guided fractionation against *T. cruzi*, *L. amazonensis* and
-*L. donovani*; it exceeds miltefosine against *L. amazonensis*, acts on the
-amastigote stage and shows a good selectivity index on a mammalian cell line
+Capillin, a polyacetylene from *Argyranthemum frutescens*, reaches IC50
+1.70 uM against *L. amazonensis* amastigotes with a selectivity index of 117.5,
+against 3.12 uM and SI 23.1 for miltefosine in the same assay
 ([Al-Dalaeen 2026](https://doi.org/10.3390/pathogens15101047)).
 
-That second point matters for the selectivity gap this repository keeps
-flagging: it is the one class at the top of the ranking for which a published
-selectivity index exists.
+That paper also carries the result that cuts the other way, and it is the more
+important one here: against *L. donovani* the polyacetylenes were clearly less
+active, all of them below the reference drug in both potency and selectivity,
+with *L. amazonensis* notably more susceptible. *L. donovani* is the species
+this model is trained on. Capillin is an aromatic polyacetylene while the
+training actives are aliphatic falcarinol-type, so the two sets are not the
+same chemistry, but the published evidence for this class against
+*L. donovani* specifically is not encouraging.
 
-The training data explains the rank. Only 11 of the 2,942 training molecules
-carry a conjugated diyne, but their median pChEMBL is 7.30 and 81.8% are
-active, against 17.6% for the rest. All 11 fall inside the long-chain group
+The training data explains the rank, and its weakness explains how much to
+trust it. Only 11 of the 2,942 training molecules carry a conjugated diyne.
+Their median pChEMBL is 7.30 and 81.8% are active, against 17.6% for the rest
+-- but all 11 are one chemical series, C17 falcarinol-type chains differing
+only in the head group, and each rests on a single measurement with no
+replicate. The model has learned one structure-activity series well. Whether
+that generalises to polyacetylenes at large is exactly what an experiment
+would decide. All 11 fall inside the long-chain group
 (17-18 carbons). Removing them, the long-chain enrichment falls from 2.61-fold
 to 2.26-fold, so the chain-length signal does not depend on them, but they are
 its most potent part.
