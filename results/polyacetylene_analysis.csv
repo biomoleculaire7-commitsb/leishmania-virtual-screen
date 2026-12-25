@@ -1,0 +1,9 @@
+group,molecules,median_pchembl,pct_active,min_chain,max_chain,with_diyne,pct_with_diyne
+training: conjugated diyne,11,7.3,81.8,17,18,,
+training: everything else,2931,5.22,17.6,0,18,,
+"training: long chain, diyne",11,7.3,81.8,17,18,,
+"training: long chain, no diyne",70,5.79,38.6,10,18,,
+"training: short chain, no diyne",2861,5.2,17.1,0,9,,
+ranking: top 200,200,,,,,80.0,40.0
+ranking: top 2000,2000,,,,,479.0,24.0
+ranking: top 20000,20000,,,,,590.0,2.9
