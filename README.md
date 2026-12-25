@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36799130/README.md)
+[Uploading README.md…]()
 # Antileishmanial virtual screen of COCONUT
 
 A phenotypic machine-learning model trained on curated ChEMBL data for
@@ -192,8 +192,61 @@ The nucleoside class is well represented in the training data and mostly weak:
 7.22, with only five at 6.70 or above (6.89-7.22). For scale, amphotericin B
 spans 6.70-7.27 in this curation, over seven records in *L. braziliensis*,
 *L. chagasi*, *L. mexicana*, *L. panamensis* and *L. tropica*; it has no record
-at all in the *L. donovani* amastigote block the model is trained on. A high rank for a natural-product nucleoside is therefore
-not an echo of potent nucleoside examples in training.
+at all in the *L. donovani* amastigote block the model is trained on.
+
+## The nucleoside arm of this plate does not test anything
+
+The plate above assumes the model separates the candidates from the specificity
+control. It does not. These are the scores it actually assigns:
+
+| Compound | Intended role | Score |
+|---|---|---|
+| Prodigiosin | predicted active | 0.719 |
+| Licochalcone E | predicted active | 0.567 |
+| Jaspamycin | candidate | 0.497 |
+| **Xanthosine** | **specificity control** | **0.486** |
+| 2'-O-Methylinosine | candidate | 0.485 |
+| Caffeine | predicted inactive | 0.118 |
+| Vanillin | predicted inactive | 0.099 |
+
+The control outscores one of the two candidates, and the gap to the other is
+0.0013. Both candidates also fall below the 0.5 cut used in the figures.
+
+Widening the check to ordinary purchasable nucleosides settles it:
+
+| Nucleoside | Score |
+|---|---|
+| Inosine | 0.525 |
+| Jaspamycin *(candidate)* | 0.497 |
+| Xanthosine | 0.486 |
+| 2'-O-Methylinosine *(candidate)* | 0.485 |
+| Guanosine | 0.474 |
+| Thymidine | 0.433 |
+| Cytidine | 0.407 |
+| Adenosine | 0.397 |
+| Uridine | 0.349 |
+
+Both candidates sit inside the band occupied by adenosine, guanosine and
+inosine; jaspamycin scores below plain inosine. The model makes no distinctive
+prediction here: it assigns the whole nucleoside class a middling score, and
+the candidates are middling.
+
+Whatever an experiment returned, it could not separate a working model from one
+that merely recognises a sugar and a base. This arm should be dropped or
+redesigned before any testing. Uridine triacetate, scored 0.165, is still a
+nucleoside and is cleanly separated from the candidates, so it would serve as a
+real control. The prodiginine, chalcone and polyacetylene arms are unaffected.
+
+## The score is not stable for one compound
+
+COCONUT sometimes holds the same compound under several base identifiers with
+differently written structures, and the model does not give them the same
+score. Xanthosine appears under three, scored 0.486, 0.427 and 0.378. Inosine
+appears under two, scored 0.525 and 0.379.
+
+A spread of 0.15 for what is chemically one molecule sets the real precision of
+the score. A difference of 0.01 between two compounds, such as the gap between
+a candidate and its control above, carries no meaning.
 
 ## What this is not
 
