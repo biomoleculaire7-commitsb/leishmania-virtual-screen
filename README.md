@@ -55,14 +55,26 @@ random forest with balanced class weights.
 | Evaluation | ROC-AUC | PR-AUC | EF 1% | EF 5% |
 |---|---|---|---|---|
 | Scaffold split (Bemis-Murcko, 5-fold) | 0.853 +/- 0.032 | 0.676 +/- 0.047 | 5.68 | 5.18 |
-| Scaffold split, logistic regression | 0.805 +/- 0.018 | 0.617 +/- 0.033 | 5.26 | 5.09 |
+| Scaffold split, logistic regression | 0.80 | 0.62 | 5.26 | 5.09 |
 | Random split (5-fold) | 0.894 +/- 0.014 | 0.735 +/- 0.048 | 5.61 | 5.27 |
-| Random split, logistic regression | 0.870 +/- 0.019 | 0.699 +/- 0.056 | 5.43 | 5.27 |
+| Random split, logistic regression | 0.87 | 0.70 | 5.43 | 5.27 |
 
 Every number in this table comes from `results/model_performance.csv`, written
 by `src/03_train_model.py`. The interval is the 95% t interval over the five
 folds, so it describes fold-to-fold spread, not the uncertainty of the metric
-itself. The figures are redrawn from `results/oof_predictions.csv` by
+itself.
+
+The random forest rows are exactly reproducible: on a second machine, under
+Windows and a later scikit-learn, `src/03_train_model.py` returned ROC-AUC
+0.8530188723155886 and PR-AUC 0.67580486644366 for the scaffold split, matching
+this run to the last digit. The logistic-regression rows are not, because its
+lbfgs solver stops at a slightly different point depending on the scikit-learn
+version and the platform's linear-algebra library: the same second machine
+returned 0.804 and 0.619 for the scaffold split. The baseline rows are
+therefore reported to two decimals, which is the precision that holds across
+platforms; the third decimal of those two rows should not be quoted.
+
+The figures are redrawn from `results/oof_predictions.csv` by
 `src/07_figures.py`, which labels each panel from the value it computes.
 
 There are two ways to summarise a five-fold run, and they differ slightly. The
